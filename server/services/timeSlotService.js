@@ -26,15 +26,37 @@ export const processSlotAvailability = (slots, bookedSlots, date) => {
   const isToday = moment(date, "YYYY-MM-DD").isSame(now, "day");
   const currentTime = now.format("HH:mm");
 
+  // Create a set of blocked times (booked slots + 30-minute rest periods)
+  const blockedTimes = new Set();
+
+  // Add booked slots and their 30-minute rest periods
+  bookedSlots.forEach((bookedTime) => {
+    const bookedMoment = moment(bookedTime, "HH:mm");
+
+    // Add the booked slot itself
+    blockedTimes.add(bookedTime);
+
+    // Add the next 30 minutes as rest period
+    const restPeriodEnd = bookedMoment.clone().add(30, "minutes");
+
+    // Check if rest period extends beyond working hours (5:00 PM)
+    const endOfDay = moment("17:00", "HH:mm");
+    if (restPeriodEnd.isBefore(endOfDay)) {
+      blockedTimes.add(restPeriodEnd.format("HH:mm"));
+    }
+  });
+
   return slots.map((slot) => {
     const isBooked = bookedSlots.includes(slot.time);
     const isPast = isToday ? slot.time < currentTime : false;
+    const isRestPeriod = blockedTimes.has(slot.time) && !isBooked;
 
     return {
       ...slot,
       isBooked,
       isPast,
-      available: !isBooked && !isPast,
+      isRestPeriod,
+      available: !isBooked && !isPast && !isRestPeriod,
     };
   });
 };
