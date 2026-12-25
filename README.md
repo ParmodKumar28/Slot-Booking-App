@@ -1,233 +1,111 @@
-# 📅 30-Minute Slot Booking Web Application
+# Slot Booking App
 
-A modern slot booking application built with React.js frontend, Node.js/Express backend, and Firestore database. Users can select dates and book 30-minute appointment slots between 9:00 AM and 5:00 PM.
+A web app for booking 30-minute appointments between 9:00 AM and 5:00 PM. Pick a date, choose a free slot and book it with your email. No account is needed.
 
-## ✨ Features
+![Available slots for a day](docs/screenshots/home.png)
 
-- **Calendar Interface**: Easy date selection with a modern date picker
-- **Real-time Slot Management**: 16 slots per day (30-minute intervals from 9:00 AM to 5:00 PM)
-- **Double Booking Prevention**: Prevents multiple users from booking the same slot
-- **User-friendly UI**: Modern, responsive design with smooth animations
-- **Email-based Booking**: Users can view their bookings by email address
-- **Success Notifications**: Toast notifications for booking confirmations
-- **Past Date Filtering**: Prevents booking slots in the past
-- **ES6+ Modern JavaScript**: Full ES6 modules, arrow functions, destructuring, and modern syntax
+## Features
 
-## 🛠️ Tech Stack
+- Calendar to pick a date, with past dates turned off
+- 16 slots a day, coloured by status: available, booked, past or yours
+- 30-minute gap kept free after every booking
+- One booking per email per day
+- See all your bookings by entering your email
+- Works on phones, tablets and computers
 
-### Frontend
+## Screenshots
 
-- **React.js** - Modern UI framework with hooks
-- **ES6+ Features** - Arrow functions, destructuring, modules, useCallback
-- **Axios** - HTTP client for API calls with interceptors
-- **React DatePicker** - Date selection component
-- **React Toastify** - Toast notifications
-- **Moment.js** - Date/time manipulation
-- **CSS3** - Modern styling with gradients and animations
+**Choosing a date**
 
-### Backend
+![Calendar with past dates turned off](docs/screenshots/calendar.png)
 
-- **Node.js** - JavaScript runtime with ES6 modules
-- **Express.js** - Web framework
-- **Firebase Admin SDK** - Firestore database integration
-- **CORS** - Cross-origin resource sharing
-- **Moment.js** - Date/time utilities
-- **ES6 Modules** - Import/export syntax
+**A confirmed booking**
 
-### Database
+![Booking confirmation and booking list](docs/screenshots/my-bookings.png)
 
-- **Firestore** - NoSQL cloud database
+**On a phone**
 
-## 🚀 Quick Start
+<img src="docs/screenshots/phone.png" alt="Slot Booking App on a phone" width="280">
 
-### Prerequisites
+## Tech Stack
 
-- Node.js (v14 or higher)
-- npm or yarn
-- Firebase project with Firestore enabled
+| Part | Technology |
+| --- | --- |
+| Frontend | React 18, React DatePicker, React Toastify, Axios |
+| Backend | Node.js, Express, Moment.js |
+| Database | Cloud Firestore (Firebase Admin SDK) |
 
-### 1. Clone and Install Dependencies
+## Getting Started
+
+You need [Node.js](https://nodejs.org) 18 or newer and a [Firebase](https://console.firebase.google.com) project with Firestore turned on.
 
 ```bash
-# Install backend dependencies
+git clone https://github.com/ParmodKumar28/Slot-Booking-App.git
+cd Slot-Booking-App
 npm install
-
-# Install frontend dependencies
-cd client
-npm install
-cd ..
 ```
 
-### 2. Firebase Setup
-
-1. Create a Firebase project at [Firebase Console](https://console.firebase.google.com/)
-2. Enable Firestore Database
-3. Go to Project Settings > Service Accounts
-4. Generate a new private key
-5. Download the JSON file and save it as `server/config/firebase-service-account.json`
-
-### 3. Environment Configuration
-
-Create a `.env` file in the root directory:
+In Firebase, open **Project settings → Service accounts** and generate a new private key. Copy the values from the downloaded file into a new `server/.env` file:
 
 ```env
 PORT=5000
-NODE_ENV=development
+APP_TIMEZONE=Asia/Kolkata
+FIREBASE_PROJECT_ID=your_project_id
+FIREBASE_CLIENT_EMAIL=your_client_email
+FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nyour_key\n-----END PRIVATE KEY-----\n"
 ```
 
-### 4. Start the Application
+Start the server and the website together:
 
 ```bash
-# Start both frontend and backend (development)
 npm run dev
-
-# Or start them separately:
-# Backend only
-npm run server
-
-# Frontend only (in another terminal)
-npm run client
 ```
 
-The application will be available at:
+Open `http://localhost:3000` in your browser.
 
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:5000
+## API Endpoints
 
-## 📋 API Endpoints
+| Method | Path | What it does |
+| --- | --- | --- |
+| GET | `/api/slots/:date` | Slots for a date (`YYYY-MM-DD`) |
+| POST | `/api/book` | Book a slot (`date`, `time`, `userEmail`) |
+| GET | `/api/bookings/:userEmail` | All bookings for an email |
+| GET | `/api/health` | Check that the server is running |
 
-### GET `/api/slots/:date`
-
-Get available slots for a specific date
-
-- **Parameters**: `date` (YYYY-MM-DD format)
-- **Response**: Array of slots with availability status
-
-### POST `/api/book`
-
-Book a slot
-
-- **Body**: `{ date, time, userEmail }`
-- **Response**: Booking confirmation
-
-### GET `/api/bookings/:userEmail`
-
-Get all bookings for a user
-
-- **Parameters**: `userEmail`
-- **Response**: Array of user's bookings
-
-### GET `/api/health`
-
-Health check endpoint
-
-- **Response**: API status with timestamp and version
-
-## 🎯 Usage Guide
-
-1. **Enter Email**: Start by entering your email address
-2. **Select Date**: Choose a date from the calendar (past dates are disabled)
-3. **View Slots**: Available slots will be displayed in a grid
-4. **Book Slot**: Click on an available slot to book it
-5. **View Bookings**: Use the "Show My Bookings" button to see your existing bookings
-
-## 🎨 UI Features
-
-- **Responsive Design**: Works on desktop, tablet, and mobile
-- **Modern Gradient Background**: Beautiful purple gradient theme
-- **Card-based Layout**: Clean, organized interface
-- **Hover Effects**: Interactive elements with smooth animations
-- **Color-coded Slots**: Green for available, red for booked
-- **Toast Notifications**: Success and error messages
-
-## 🔒 Security Features
-
-- **Input Validation**: Server-side validation for all inputs
-- **Double Booking Prevention**: Database-level constraints
-- **Email Validation**: Basic email format validation
-- **Date Filtering**: Prevents booking past dates
-- **Error Handling**: Comprehensive error handling middleware
-
-## 📱 Responsive Design
-
-The application is fully responsive and optimized for:
-
-- Desktop (1200px+)
-- Tablet (768px - 1199px)
-- Mobile (320px - 767px)
-
-## 🏗️ Code Architecture
-
-### Frontend Structure
+## Project Structure
 
 ```
-client/src/
-├── components/          # React components
-├── hooks/              # Custom React hooks
-│   └── useSlotBooking.js
-├── services/           # API services
-│   └── api.js
-├── utils/              # Utility functions
-│   └── dateUtils.js
-├── App.js              # Main application component
-└── index.js            # Application entry point
+Slot-Booking-App/
+├── client/src/
+│   ├── components/   # Date picker, slot grid, booking list
+│   ├── hooks/        # Booking logic
+│   └── services/     # API calls
+└── server/
+    ├── config/       # Firebase setup
+    ├── controllers/  # Request handlers
+    ├── middleware/   # Input checks and errors
+    ├── routes/       # API routes
+    └── services/     # Slot and booking logic
 ```
 
-### Backend Structure
+## Good to Know
 
+`client/public/index.html` is not in this repo yet, so create it before starting the app:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slot Booking App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
 ```
-server/
-├── utils/              # Utility functions
-│   └── validation.js
-├── index.js            # Main server file
-└── /config/firebase-service-account.json
-```
 
-### ES6+ Features Used
+## Author
 
-- **ES6 Modules**: Import/export syntax
-- **Arrow Functions**: Concise function syntax
-- **Destructuring**: Object and array destructuring
-- **Template Literals**: String interpolation
-- **Spread/Rest Operators**: Array and object manipulation
-- **useCallback**: React performance optimization
-- **Async/Await**: Modern asynchronous programming
-- **Optional Chaining**: Safe property access
-
-## 🚀 Deployment
-
-### Backend Deployment
-
-1. Set up environment variables
-2. Upload Firebase service account JSON
-3. Deploy to your preferred platform (Heroku, Vercel, etc.)
-
-### Frontend Deployment
-
-1. Build the application: `npm run build`
-2. Deploy the `build` folder to your hosting platform
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🆘 Support
-
-If you encounter any issues or have questions, please:
-
-1. Check the console for error messages
-2. Verify your Firebase configuration
-3. Ensure all dependencies are installed
-4. Check that both frontend and backend are running
-
----
-
-**Note**: Make sure to replace the Firebase service account configuration with your actual credentials before running the application.
+**Parmod Kumar** – [@ParmodKumar28](https://github.com/ParmodKumar28)
